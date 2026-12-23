@@ -1,0 +1,21 @@
+{
+  "name": "angry-birds-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5173 --strictPort",
+    "assets": "/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/generate_assets.py"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.184.0",
+    "typescript": "^5.8.2",
+    "vite": "^8.4.5"
+  }
+}

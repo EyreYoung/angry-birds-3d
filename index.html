@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愤怒的小鸟 3D · Blender 精雕版</title>
+  </head>
+  <body>
+    <div id="canvas-root" aria-label="愤怒的小鸟 3D 游戏画面"></div>
+
+    <!-- Loading screen -->
+    <div id="loading-screen" class="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-badge">BLENDER 5.3.1 × THREE.JS</div>
+        <h1>愤怒的小鸟 3D</h1>
+        <p id="load-text">正在加载 3D 模型与物理引擎...</p>
+        <div class="load-bar"><div id="load-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Game HUD -->
+    <header class="hud-top">
+      <div class="hud-panel level-panel">
+        <div id="hud-level-title" class="level-title">第 1 关 · 绿野木屋</div>
+        <div id="hud-level-sub" class="level-sub">木石哨塔 · 2 只绿猪</div>
+      </div>
+
+      <div class="hud-panel stats-panel">
+        <div class="stat-item">
+          <span class="stat-label">得分</span>
+          <strong id="hud-score" class="stat-score">0</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">剩余绿猪</span>
+          <strong id="hud-pigs" class="stat-pigs">2 / 2</strong>
+        </div>
+      </div>
+
+      <div class="hud-panel actions-panel">
+        <button id="btn-levels" class="hud-btn" type="button">选关</button>
+        <button id="btn-restart" class="hud-btn" type="button">重玩</button>
+        <button id="btn-mute" class="hud-btn" type="button">🔊 音效</button>
+      </div>
+    </header>
+
+    <!-- Active Bird Queue & Camera Controls -->
+    <div class="hud-subbar">
+      <div id="hud-birds" class="bird-queue" aria-label="小鸟出战队列"></div>
+      <div class="cam-pills" role="group" aria-label="视角切换">
+        <button class="cam-btn active" type="button" data-cam="slingshot">弹弓视角</button>
+        <button class="cam-btn" type="button" data-cam="overview">全景俯瞰</button>
+        <button class="cam-btn" type="button" data-cam="castle">城堡特写</button>
+      </div>
+    </div>
+
+    <!-- Floating Mid-Air Skill Trigger -->
+    <button id="skill-btn" class="skill-banner" type="button" hidden>
+      ⚡ 触发技能
+    </button>
+
+    <!-- Compact bottom aim & controls bar -->
+    <footer class="hud-bottom">
+      <label class="yaw-control">
+        <span>左右瞄准</span>
+        <input id="yaw-slider" type="range" min="-22" max="22" step="1" value="0" />
+        <strong id="yaw-value">0°</strong>
+      </label>
+      <div class="hint-text">
+        按住弹弓小鸟向后拖拽发射 · <kbd>A/D</kbd> 调方向 · <kbd>空格</kbd> 或点击触发技能 · 空白处拖拽旋转视角
+      </div>
+    </footer>
+
+    <!-- Projected floating scores layer -->
+    <div id="float-layer" class="float-layer" aria-hidden="true"></div>
+
+    <!-- Victory / Fail Native Modal Dialog -->
+    <dialog id="result-dialog" aria-labelledby="result-title">
+      <div class="dialog-body">
+        <h1 id="result-title">关卡胜利！</h1>
+        <div id="result-stars" class="stars-row" aria-label="星级评价"></div>
+        <div id="result-score" class="dialog-score">0 分</div>
+        <p id="result-sub" class="dialog-sub"></p>
+        <form method="dialog" class="dialog-actions">
+          <button value="retry" class="btn-secondary">重玩本关</button>
+          <button id="btn-next-level" value="next" class="btn-primary" autofocus>下一关 →</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Level Selector Native Modal Dialog -->
+    <dialog id="level-dialog" closedby="any" aria-labelledby="level-dialog-title">
+      <div class="dialog-body">
+        <h1 id="level-dialog-title">选择关卡</h1>
+        <form method="dialog">
+          <div id="level-grid" class="level-grid"></div>
+          <div class="dialog-actions">
+            <button value="cancel" class="btn-secondary" autofocus>返回游戏</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
